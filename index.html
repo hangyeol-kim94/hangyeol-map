@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏡한결 집</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: #fdf8f3;
+      color: #3d2b1f;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #7c5c3e 0%, #a0784f 50%, #c9976a 100%);
+      padding: 48px 24px 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Container */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Section card */
+    .card {
+      background: white;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(124, 92, 62, 0.08);
+    }
+
+    /* Callout header */
+    .card-header {
+      background: #f3ede4;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #ecddd0;
+    }
+
+    .card-header .icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .card-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #5a3e2b;
+      line-height: 1.4;
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 20px;
+    }
+
+    /* Address info */
+    .address-line {
+      font-size: 1rem;
+      color: #3d2b1f;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .warning-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #fff8e7;
+      border: 1px solid #f5d87a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #7a5c00;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    /* Map button */
+    .map-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #03c75a;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .map-btn:hover {
+      background: #02b351;
+    }
+
+    .map-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    /* Building image */
+    .building-img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      aspect-ratio: 1 / 0.964;
+      object-fit: cover;
+      background: #e8dfd4;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 0.964;
+      background: linear-gradient(135deg, #e8dfd4, #d4c5b0);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9c8070;
+      font-size: 0.9rem;
+    }
+
+    /* Directions list */
+    .directions-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .directions-list li {
+      position: relative;
+      padding: 12px 16px 12px 44px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #4a3525;
+      border-bottom: 1px solid #f0e8df;
+    }
+
+    .directions-list li:last-child {
+      border-bottom: none;
+    }
+
+    .directions-list li::before {
+      content: counter(step-counter);
+      counter-increment: step-counter;
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      width: 22px;
+      height: 22px;
+      background: #a0784f;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 22px;
+      text-align: center;
+    }
+
+    .directions-list {
+      counter-reset: step-counter;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: #e0d0c0;
+      margin: 8px 0 16px;
+    }
+
+    /* Emergency contact */
+    .contact-card {
+      background: #5a3e2b;
+      color: white;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(90, 62, 43, 0.25);
+    }
+
+    .contact-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .contact-number {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .call-btn {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: background 0.2s;
+    }
+
+    .call-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Station badge */
+    .station-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1c4abd;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-left: 6px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.78rem;
+      color: #b09880;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>🏡 한결 집</h1>
+    <p>방문 안내 가이드</p>
+  </div>
+
+  <div class="container">
+
+    <!-- 위치 섹션 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🗺️</span>
+        <h2>위치</h2>
+      </div>
+      <div class="card-body">
+
+        <p class="address-line">
+          📍 서울특별시 관악구 조원중앙로 44, 5층
+        </p>
+
+        <div class="warning-line">
+          ⚠️ 엘베 없는 5층입니다. 짐은 최소한으로 부탁드려요!
+        </div>
+
+        <a class="map-btn" href="https://naver.me/GLhh6tg0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          네이버 지도로 보기
+        </a>
+
+        <img
+          class="building-img"
+          src="https://www.notion.so/image/attachment%3A8e823766-77e0-420f-aa22-dfc8e1e255ac%3Aimage.png?table=block&id=373d7015-ea69-802e-a40f-e7a041cff5b3&spaceId=234bd5bf-a328-49e5-b24b-f1425724ed7b&width=800&userId=&cache=v2"
+          alt="건물 사진"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="img-placeholder" style="display:none;">📷 건물 사진</div>
+
+      </div>
+    </div>
+
+    <!-- 구로디지털단지역 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🚇</span>
+        <h2>
+          구로디지털단지역에서 오시는 길
+          <span class="station-badge">도보 10~12분</span>
+        </h2>
+      </div>
+      <ul class="directions-list">
+        <li>맨앞쪽에서 내리시면 빠른 하차 가능! <strong>6번 출구</strong>에서 하차, 올리브영 방향 대각선으로 건너세요.</li>
+        <li><strong>다빈치안경</strong>이 보이면 좌측으로 꺾어서 쭉 걸어오세요.</li>
+        <li><strong>북경 중국집</strong>이 보이시면 우측으로 꺾어서 한 블록만 오시면 건물이 보입니다.</li>
+      </ul>
+    </div>
+
+    <!-- 신대방역 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🚇</span>
+        <h2>
+          신대방역에서 오시는 길
+          <span class="station-badge">도보 3분</span>
+        </h2>
+      </div>
+      <ul class="directions-list">
+        <li><strong>2번 출구</strong>로 나오셔서 <strong>06번 마을버스</strong>를 타세요.</li>
+        <li>1정거장만 지나서 <strong>조원경로당</strong>에서 하차.</li>
+        <li><strong>얼음막걸리</strong>가 보이는 코너로 꺾어서 2블록만 오시면 건물이 보입니다.</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 비상연락망 -->
+    <div class="contact-card">
+      <span class="contact-icon">📱</span>
+      <div class="contact-info">
+        <div class="contact-label">비상연락망</div>
+        <div class="contact-number">010-8200-9224</div>
+      </div>
+      <a class="call-btn" href="tel:01082009224">전화하기</a>
+    </div>
+
+    <!-- WiFi QR -->
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-header">
+        <span class="icon">🛜</span>
+        <h2>WI-FI</h2>
+      </div>
+      <div class="card-body" style="display: flex; justify-content: center; padding: 24px;">
+        <img
+          src="https://www.notion.so/image/attachment%3Ac1d2c27d-86e3-48e8-86ab-4fbe823f26f6%3Aimage.png?table=block&id=373d7015-ea69-8023-aca7-c554970e257c&spaceId=234bd5bf-a328-49e5-b24b-f1425724ed7b&width=400&userId=&cache=v2"
+          alt="WiFi QR 코드"
+          style="width: 200px; height: 200px; object-fit: contain; border-radius: 12px;"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div style="display:none; width:200px; height:200px; background:#f0ebe4; border-radius:12px; align-items:center; justify-content:center; color:#9c8070; font-size:0.9rem;">📷 QR 코드</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    오시는 길에 궁금한 점은 언제든 연락 주세요 🙂
+  </footer>
+
+</body>
+</html>
